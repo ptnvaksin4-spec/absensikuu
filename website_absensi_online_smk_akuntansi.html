@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi Online SMK Akuntansi</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; }
+    header { background:#0f766e; color:white; padding:20px; text-align:center; }
+    main { padding:20px; max-width:900px; margin:auto; }
+    .card { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin-bottom:20px; }
+    label { display:block; margin-top:10px; font-weight:bold; }
+    select, input { width:100%; padding:8px; margin-top:5px; }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th, td { border:1px solid #ddd; padding:8px; text-align:center; }
+    th { background:#0f766e; color:white; }
+    button { margin-top:15px; padding:10px 20px; background:#0f766e; color:white; border:none; border-radius:6px; cursor:pointer; }
+    button:hover { background:#115e59; }
+    footer { text-align:center; padding:15px; color:#666; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Absensi Online SMK</h1>
+    <p>Jurusan Akuntansi – Kelas X, XI, XII</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Form Absensi</h2>
+      <label>Tanggal</label>
+      <input type="date" id="tanggal" />
+
+      <label>Kelas / Rombel</label>
+      <select id="kelas">
+        <option>X Akuntansi 1</option>
+        <option>X Akuntansi 2</option>
+        <option>XI Akuntansi 1</option>
+        <option>XI Akuntansi 2</option>
+        <option>XII Akuntansi 1</option>
+        <option>XII Akuntansi 2</option>
+      </select>
+
+      <label>Nama Siswa</label>
+      <input type="text" id="nama" placeholder="Nama lengkap siswa" />
+
+      <label>Status Kehadiran</label>
+      <select id="status">
+        <option>Hadir</option>
+        <option>Izin</option>
+        <option>Sakit</option>
+        <option>Alpa</option>
+      </select>
+
+      <button onclick="simpan()">Simpan Absensi</button>
+    </div>
+
+    <div class="card">
+      <h2>Rekap Absensi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kelas</th>
+            <th>Nama</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="data"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Absensi Online SMK Akuntansi
+  </footer>
+
+  <script>
+    const dataAbsensi = JSON.parse(localStorage.getItem('absensi')) || [];
+
+    function render() {
+      const tbody = document.getElementById('data');
+      tbody.innerHTML = '';
+      dataAbsensi.forEach(d => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${d.tanggal}</td><td>${d.kelas}</td><td>${d.nama}</td><td>${d.status}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function simpan() {
+      const data = {
+        tanggal: document.getElementById('tanggal').value,
+        kelas: document.getElementById('kelas').value,
+        nama: document.getElementById('nama').value,
+        status: document.getElementById('status').value
+      };
+      if (!data.tanggal || !data.nama) {
+        alert('Tanggal dan nama wajib diisi');
+        return;
+      }
+      dataAbsensi.push(data);
+      localStorage.setItem('absensi', JSON.stringify(dataAbsensi));
+      render();
+      document.getElementById('nama').value='';
+    }
+
+    render();
+  </script>
+</body>
+</html>
